@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import ReactPlayer from 'react-player';
 
 const SectionVideo = () => {
   const [videoReady, setVideoReady] = useState(false);
@@ -38,30 +37,26 @@ const SectionVideo = () => {
             draggable="false"
           />
         )}
-        {/* Player responsivo y accesible */}
-        <ReactPlayer
-          url="/assets/videos/Nuestranutri.mp4"
+        {/* Video HTML5 nativo - más seguro y liviano */}
+        <video
+          src="/assets/videos/Nuestranutri.mp4"
           controls
-          playing
+          autoPlay
           loop
           muted
-          width="100%"
-          height="100%"
-          style={{ width: '100%', height: '100%', aspectRatio: '9/16', objectFit: 'cover' }}
-          onReady={handleVideoReady}
-          config={{
-            file: {
-              attributes: {
-                title: 'Video institucional de Pamela Weissberg',
-                tabIndex: 0,
-                'aria-label': 'Video institucional de Pamela Weissberg',
-                poster: '/assets/images/platoSaludable.webp',
-                controlsList: 'nodownload',
-                preload: 'auto',
-              },
-            },
-          }}
-        />
+          playsInline
+          preload="metadata"
+          poster="/assets/logos/logo1.webp"
+          title="Video institucional de Pamela Weissberg"
+          aria-label="Video institucional de Pamela Weissberg"
+          controlsList="nodownload"
+          onLoadedData={handleVideoReady}
+          className="w-full h-full object-cover"
+          style={{ aspectRatio: '9/16' }}
+        >
+          <source src="/assets/videos/Nuestranutri.mp4" type="video/mp4" />
+          Tu navegador no soporta el elemento de video.
+        </video>
         {/* Overlays decorativos solo visuales, nunca encima del video */}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent rounded-2xl z-0 transition-opacity duration-500 group-hover:opacity-80" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-all duration-1000 translate-x-[-100%] group-hover:translate-x-[100%] z-0" />

@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Portada from '../components/comunes/Portada.astro';
+import consulta from '../assets/pamela-consulta.jpg';
+import senala from '../assets/pamela-senala.webp';
+
+const valores = ['Empatía', 'Ciencia y evidencia', 'Compromiso', 'Educación alimentaria', 'Acompañamiento'];
+// Cuando Pamela confirme dónde hizo los cursos, se agrega en "lugar".
+const formacion = [
+  { anio: 2017, titulo: 'Licenciatura en Nutrición', lugar: 'Universidad Católica de La Plata (UCALP)', texto: 'Tratamiento nutricional de patologías clínicas y metabólicas.' },
+  { anio: 2019, titulo: 'Curso de Psicología de la Alimentación', lugar: '', texto: 'Impacto psicológico en la alimentación y en los hábitos saludables.' },
+  { anio: 2020, titulo: 'Certificación en Nutrición Deportiva', lugar: '', texto: 'Rendimiento deportivo y recuperación muscular.' },
+];
+---
+<Layout
+  titulo="Quién soy | Pamela Weissberg, nutricionista en Trelew"
+  descripcion="Conocé a Pamela Weissberg: licenciada en Nutrición por la UCALP, especialista en nutrición deportiva, con más de 10 años acompañando pacientes en Trelew."
+>
+  <Portada titulo="Soy Pamela Weissberg, nutricionista" bajada="Más de 10 años acompañando a personas a mejorar su salud con una alimentación equilibrada y sostenible." />
+
+  <section class="seccion">
+    <div class="contenedor grid items-center gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-16">
+      <Image src={consulta} alt="Pamela conversando en el consultorio, sentada a la mesa" widths={[400, 720]} sizes="(min-width: 768px) 40vw, 92vw" class="aspect-square w-full rounded-3xl object-cover" />
+      <div>
+        <h2 class="titulo-seccion">Ciencia, empatía y compromiso</h2>
+        <p class="mt-6 text-xl">Mi enfoque se basa en la ciencia, la empatía y el compromiso personalizado con cada paciente.</p>
+        <p class="mt-4 text-xl">Creo en crear hábitos saludables sin restricciones extremas, con una relación positiva con la comida y bienestar a largo plazo. Juntos vamos a encontrar una alimentación que se adapte a tus necesidades y a tu estilo de vida.</p>
+        <ul class="mt-7 flex flex-wrap gap-2.5">{valores.map((v) => <li class="rounded-full bg-crema px-5 py-2 font-semibold">{v}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion bg-verde text-white">
+    <div class="contenedor">
+      <h2 class="titulo-seccion">Formación y capacitaciones</h2>
+      <ol class="mt-10">
+        {formacion.map((f) => (
+          <li class="grid gap-x-12 gap-y-2 border-t border-[#3d6b57] py-7 md:grid-cols-[9rem_minmax(0,1fr)_minmax(0,1fr)] md:items-baseline">
+            <span class="font-titulo text-4xl font-bold text-pulpa">{f.anio}</span>
+            <div><h3 class="text-2xl leading-tight">{f.titulo}</h3>{f.lugar && <p class="mt-1">{f.lugar}</p>}</div>
+            <p>{f.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="overflow-hidden bg-crema">
+    <div class="contenedor grid items-end gap-x-16 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
+      <div class="self-center pb-8 pt-16 md:py-24">
+        <h2 class="titulo-seccion">Mi vocación</h2>
+        <p class="mt-6 text-xl">Mi pasión por la nutrición va más allá de la ciencia. Me motiva profundamente ayudar a las personas a mejorar su relación con la comida y a llevar una vida más saludable.</p>
+        <p class="mt-4 text-xl">Creo que todos pueden aprender a disfrutar de una alimentación equilibrada, y mi objetivo es guiar a mis pacientes para lograrlo de forma sostenible.</p>
+        <a href="/turnos-online" class="boton boton-verde mt-8">Pedir turno</a>
+      </div>
+      <Image src={senala} alt="Pamela con ambo lila, señalando hacia arriba con las dos manos" width={824} class="mx-auto w-full max-w-lg" />
+    </div>
+  </section>
+</Layout>

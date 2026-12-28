@@ -1,0 +1,9 @@
+---
+import { gajos } from '../../utils/rodaja.js';
+const { cantidad = 10, cascara = '#f7931e', class: clase } = Astro.props;
+---
+<svg viewBox="-100 -100 200 200" aria-hidden="true" class={clase}>
+  <circle r="98" fill={cascara}></circle>
+  <circle r="89" fill="#fff6e3"></circle>
+  <g fill="#ffa93a" stroke="#ffa93a" stroke-width="5" stroke-linejoin="round">{gajos(cantidad).map((d) => <path d={d}></path>)}</g>
+</svg>

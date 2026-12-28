@@ -1,0 +1,11 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Portada from '../components/comunes/Portada.astro';
+---
+<Layout titulo="Página no encontrada | Lic. Pamela Weissberg" descripcion="Esta página no existe o cambió de dirección." indexar={false}>
+  <Portada titulo="Esta página no existe" bajada="Puede que el enlace esté mal escrito o que la página haya cambiado de dirección." />
+  <div class="contenedor flex flex-wrap gap-3 py-16">
+    <a href="/" class="boton boton-verde">Ir al inicio</a>
+    <a href="/turnos-online" class="boton border-2 border-verde hover:bg-hoja">Pedir turno</a>
+  </div>
+</Layout>

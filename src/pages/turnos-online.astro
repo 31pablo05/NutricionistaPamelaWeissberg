@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Portada from '../components/comunes/Portada.astro';
+import TurnoWhatsapp from '../components/islas/TurnoWhatsapp.jsx';
+import TurnoEmail from '../components/islas/TurnoEmail.jsx';
+---
+<Layout
+  titulo="Pedir turno con la nutricionista | Lic. Pamela Weissberg"
+  flotante={false}
+  descripcion="Pedí turno con la nutricionista Pamela Weissberg en Trelew o de forma online. Elegí día y horario y confirmalo por WhatsApp o por email."
+>
+  <Portada titulo="Pedí tu turno" bajada="Consultas presenciales en Trelew y online para toda la Argentina, de lunes a viernes." />
+
+  <section class="seccion">
+    <div class="contenedor grid gap-10 md:grid-cols-2 md:gap-20">
+      <div>
+        <h2 class="titulo-seccion">Por WhatsApp</h2>
+        <p class="mt-5 text-xl">Es la forma más rápida. Elegí modalidad, día y horario, y el mensaje se escribe solo.</p>
+      </div>
+      <TurnoWhatsapp client:load />
+    </div>
+  </section>
+
+  <section id="por-email" class="seccion bg-crema">
+    <div class="contenedor grid gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-16">
+      <div>
+        <h2 class="titulo-seccion">Por email</h2>
+        <p class="mt-5 text-xl">Completá el formulario y te llega un correo con la respuesta.</p>
+      </div>
+      <TurnoEmail client:visible />
+    </div>
+  </section>
+</Layout>

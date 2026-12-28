@@ -1,0 +1,40 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-titulo: 'Bodoni Moda Variable', Didot, 'Bodoni MT', serif;
+  --font-cuerpo: 'Figtree Variable', system-ui, sans-serif;
+  --color-naranja: #f7931e;
+  --color-naranja-osc: #e9720c;
+  --color-pulpa: #ffa93a;
+  --color-verde: #12442f;
+  --color-verde-osc: #0b2c1e;
+  --color-hoja: #dcebcf;
+  --color-crema: #ffe7c4;
+  --color-linea: #b9cbc1;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  body { @apply bg-white font-cuerpo text-lg leading-normal text-verde antialiased; }
+  h1, h2, h3 { @apply font-titulo font-bold; letter-spacing: -0.02em; text-wrap: balance; }
+  button, summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+@utility contenedor { @apply mx-auto w-full max-w-[1200px] px-5 md:px-10 lg:px-14; }
+@utility seccion { @apply py-16 md:py-24; }
+@utility titulo-seccion { @apply text-[clamp(2.1rem,4.2vw,3.4rem)] leading-[1.06]; }
+@utility boton { @apply inline-flex min-h-14 items-center justify-center rounded-full px-7 text-center text-lg font-bold no-underline transition-colors; }
+@utility boton-verde { @apply bg-verde text-white hover:bg-verde-osc; }
+@utility boton-naranja { @apply bg-naranja text-verde hover:bg-pulpa; }
+@utility ficha { @apply min-h-12 rounded-full border-2 px-5 py-2 text-left text-[17px] font-semibold transition-colors; }
+@utility ficha-on { @apply border-verde bg-verde text-white; }
+@utility ficha-off { @apply border-linea bg-white text-verde hover:border-verde; }
+
+/* La rodaja del inicio gira una sola vez, al cargar. */
+@keyframes girar { from { transform: rotate(-70deg); } }
+.rodaja-gira { animation: girar 1.4s cubic-bezier(0.2, 0.8, 0.2, 1); }

@@ -1,0 +1,11 @@
+---
+import Rodaja from './Rodaja.astro';
+const { titulo, bajada } = Astro.props;
+---
+<section class="relative overflow-hidden bg-naranja">
+  <Rodaja cantidad={10} cascara="#e9720c" class="absolute -bottom-40 -right-28 hidden w-[30rem] md:block" />
+  <div class="contenedor relative py-14 md:py-20">
+    <h1 class="max-w-3xl text-[clamp(2.5rem,5vw,4.1rem)] leading-[1.04]">{titulo}</h1>
+    <p class="mt-5 max-w-xl text-xl md:max-w-[34rem]">{bajada}</p>
+  </div>
+</section>

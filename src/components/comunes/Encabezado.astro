@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../../assets/logo.webp';
+import { menu } from '../../data/sitio.js';
+const { ruta } = Astro.props;
+---
+<header class="sticky top-0 z-40 bg-white">
+  <div class="contenedor flex min-h-20 flex-wrap items-center justify-between gap-x-8">
+    <a href="/" class="block py-2"><Image src={logo} alt="Pamela Weissberg Nutrición, inicio" width={218} height={128} loading="eager" class="h-16 w-auto" /></a>
+    <button id="boton-menu" type="button" aria-expanded="false" aria-controls="menu" class="grid size-12 place-items-center rounded-full border-2 border-linea md:hidden">
+      <span class="sr-only">Menú</span>
+      <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+    </button>
+    <nav id="menu" aria-label="Principal" class="hidden w-full flex-col gap-1 pb-5 data-[abierto]:flex md:flex md:w-auto md:flex-row md:items-center md:gap-7 md:pb-0">
+      {menu.map((m) => (
+        <a href={m.href} aria-current={ruta === m.href ? 'page' : undefined} class="inline-flex min-h-12 items-center font-semibold no-underline decoration-naranja decoration-[3px] underline-offset-8 hover:underline aria-[current=page]:underline">{m.texto}</a>
+      ))}
+      <a href="/turnos-online" class="boton boton-verde min-h-12! text-base! md:px-6">Pedir turno</a>
+    </nav>
+  </div>
+</header>
+<script>
+  const boton = document.getElementById('boton-menu');
+  const menu = document.getElementById('menu');
+  const alternar = (abrir) => {
+    menu.toggleAttribute('data-abierto', abrir);
+    boton.setAttribute('aria-expanded', String(abrir));
+  };
+  boton.addEventListener('click', () => alternar(!menu.hasAttribute('data-abierto')));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.hasAttribute('data-abierto')) { alternar(false); boton.focus(); }
+  });
+</script>

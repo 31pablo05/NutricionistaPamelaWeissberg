@@ -1,0 +1,137 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Rodaja from '../components/comunes/Rodaja.astro';
+import Video from '../components/comunes/Video.astro';
+import Servicios from '../components/islas/Servicios.jsx';
+import Plato from '../components/islas/Plato.jsx';
+import RecetasPorDeporte from '../components/islas/RecetasPorDeporte.jsx';
+import TurnoWhatsapp from '../components/islas/TurnoWhatsapp.jsx';
+import { pasos, mideInbody, preguntas } from '../data/contenido.js';
+import retrato from '../assets/pamela-retrato.webp';
+import sentada from '../assets/pamela-sentada.webp';
+import mesa from '../assets/mesa.webp';
+import posterDigestiva from '../assets/poster-salud-digestiva.jpg';
+
+const faq = {
+  '@type': 'FAQPage',
+  mainEntity: preguntas.map(({ p, r }) => ({ '@type': 'Question', name: p, acceptedAnswer: { '@type': 'Answer', text: r } })),
+};
+---
+<Layout
+  titulo="Nutricionista en Trelew | Lic. Pamela Weissberg"
+  descripcion="Licenciada en Nutrición en Trelew, Chubut. Planes personalizados, nutrición deportiva y medición InBody. Consultas presenciales y online. Pedí tu turno."
+  datos={[faq]}
+>
+  <section class="overflow-hidden bg-naranja">
+    <div class="contenedor grid items-end gap-x-10 md:grid-cols-[minmax(0,11fr)_minmax(0,10fr)]">
+      <div class="self-center py-12 md:py-20">
+        <h1 class="text-[clamp(2.6rem,4.9vw,4.2rem)] leading-[1.02]">Nutricionista en Trelew, con un plan hecho para vos</h1>
+        <p class="mt-6 max-w-lg text-xl">Soy Pamela Weissberg, licenciada en Nutrición. Te acompaño a comer mejor sin restricciones extremas, en el consultorio u online.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#turnos" class="boton boton-verde">Pedir turno</a>
+          <a href="#consulta" class="boton border-2 border-verde hover:bg-pulpa">Cómo es la consulta</a>
+        </div>
+      </div>
+      <div class="relative h-[25rem] md:h-[37rem]">
+        <div class="absolute left-1/2 top-[5%] w-[25rem] -translate-x-1/2 md:w-[clamp(25rem,43vw,36rem)]"><Rodaja cantidad={10} cascara="#e9720c" class="rodaja-gira w-full" /></div>
+        <Image src={retrato} alt="Pamela Weissberg sonriendo, con ambo azul" width={425} loading="eager" fetchpriority="high" class="absolute bottom-0 left-1/2 h-[82%] w-auto max-w-none -translate-x-1/2" />
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios" class="seccion overflow-hidden"><div class="contenedor"><Servicios client:visible /></div></section>
+
+  <section id="consulta" class="seccion bg-crema">
+    <div class="contenedor">
+      <h2 class="titulo-seccion">Así es la consulta</h2>
+      <ol class="mt-10 grid gap-10 md:grid-cols-3">
+        {pasos.map((p, i) => (
+          <li>
+            <span class="grid size-14 place-items-center rounded-full bg-verde font-titulo text-2xl font-bold text-white" aria-hidden="true">{i + 1}</span>
+            <h3 class="mb-2 mt-4 text-[1.7rem] leading-tight">{p.titulo}</h3>
+            <p>{p.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="inbody" class="seccion bg-verde text-white">
+    <div class="contenedor grid items-center gap-12 md:grid-cols-2 md:gap-16">
+      <div>
+        <h2 class="titulo-seccion">El número de la balanza no es todo</h2>
+        <p class="mt-6">En todas las consultas presenciales hacemos una medición InBody. No es una balanza común: es un analizador de composición corporal que usa bioimpedancia para mostrar de qué está compuesto tu peso.</p>
+        <p class="mt-4">Con esos datos fijamos objetivos de salud y armamos un plan sobre los parámetros que querés mejorar.</p>
+        <p class="mt-8 flex items-center gap-5"><span class="font-titulo text-8xl font-bold leading-none text-pulpa">18</span><span class="max-w-40 text-xl leading-tight">segundos es todo lo que lleva la medición</span></p>
+      </div>
+      <div>
+        <h3 class="mb-4 text-3xl">Qué mide</h3>
+        <ul class="grid gap-x-8 sm:grid-cols-2">
+          {mideInbody.map((m) => <li class="flex items-center gap-3 border-t border-[#3d6b57] py-3"><Rodaja cantidad={6} class="w-6 flex-none" />{m}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="plato" class="seccion overflow-hidden bg-naranja"><div class="contenedor"><Plato client:visible /></div></section>
+
+  <section id="deporte" class="seccion">
+    <div class="contenedor grid items-center gap-12 md:grid-cols-2 md:gap-16">
+      <div>
+        <h2 class="titulo-seccion mb-7">Recetas según lo que entrenás</h2>
+        <RecetasPorDeporte client:visible />
+        <a href="/recetario" class="boton boton-verde mt-8">Ver el recetario</a>
+      </div>
+      <Image src={mesa} alt="Mesa con verduras, legumbres, semillas y frutos secos en cuencos" widths={[400, 700, 1000]} sizes="(min-width: 768px) 45vw, 92vw" class="aspect-[4/3] w-full rounded-3xl object-cover md:aspect-[4/5]" />
+    </div>
+  </section>
+
+  <section id="salud-digestiva" class="seccion bg-hoja">
+    <div class="contenedor grid items-center gap-12 md:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] md:gap-20">
+      <div>
+        <h2 class="titulo-seccion">Patologías gastrointestinales y dieta especializada</h2>
+        <p class="mt-6 max-w-xl text-xl">Gases, distensión abdominal o dolor pueden tener una causa digestiva. En este video te cuento cómo la detección temprana y una dieta personalizada pueden mejorar tu salud y tu bienestar.</p>
+        <p class="mt-4 max-w-xl text-xl">Hablo de SIBO, colon irritable y alimentación baja en FODMAPs.</p>
+      </div>
+      <Video archivo="salud-digestiva.mp4" poster={posterDigestiva} titulo="Pamela explica las patologías gastrointestinales y la dieta baja en FODMAPs" class="mx-auto max-w-xs" />
+    </div>
+  </section>
+
+  <section id="sobre-mi" class="overflow-hidden bg-crema">
+    <div class="contenedor grid items-end gap-x-16 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
+      <div class="self-center pb-8 pt-16 md:py-24">
+        <h2 class="titulo-seccion">Hola, soy Pame</h2>
+        <p class="mt-6 text-xl">Tengo más de 10 años de experiencia y más de 500 pacientes acompañados. Trabajo con ciencia, empatía y un seguimiento cercano de cada persona.</p>
+        <p class="mt-4 text-xl">Creo que todos podemos disfrutar de una alimentación equilibrada, sin restricciones extremas, y mi objetivo es que lo sostengas en el tiempo.</p>
+        <a href="/quien-soy" class="boton boton-verde mt-8">Conocé mi historia</a>
+      </div>
+      <Image src={sentada} alt="Pamela sentada, con guardapolvo blanco, señalando hacia arriba" width={580} class="mx-auto w-full max-w-md" />
+    </div>
+  </section>
+
+  <section id="turnos" class="seccion">
+    <div class="contenedor grid gap-10 md:grid-cols-2 md:gap-20">
+      <div>
+        <h2 class="titulo-seccion">Pedí tu turno</h2>
+        <p class="mt-5 text-xl">Elegí modalidad, día y horario. El mensaje de WhatsApp se escribe solo.</p>
+        <p class="mt-4">¿Preferís el email? <a href="/turnos-online#por-email" class="font-semibold underline underline-offset-4">Completá el formulario</a>.</p>
+      </div>
+      <TurnoWhatsapp client:visible />
+    </div>
+  </section>
+
+  <section id="preguntas" class="seccion bg-hoja">
+    <div class="contenedor grid gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-16">
+      <h2 class="titulo-seccion">Preguntas frecuentes</h2>
+      <div>
+        {preguntas.map(({ p, r }, i) => (
+          <details class="group border-b-2 border-[#9db98a]" open={i === 0}>
+            <summary class="flex min-h-16 list-none items-center justify-between gap-4 py-3 text-xl font-semibold [&::-webkit-details-marker]:hidden">{p}<svg viewBox="0 0 20 20" class="size-5 flex-none transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 7l7 7 7-7"></path></svg></summary>
+            <p class="max-w-2xl pb-5">{r}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
