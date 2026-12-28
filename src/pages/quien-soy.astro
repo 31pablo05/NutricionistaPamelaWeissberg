@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Portada from '../components/comunes/Portada.astro';
-import consulta from '../assets/pamela-consulta.jpg';
+import retrato from '../assets/pamela-retrato.webp';
 import senala from '../assets/pamela-senala.webp';
 
 const valores = ['Empatía', 'Ciencia y evidencia', 'Compromiso', 'Educación alimentaria', 'Acompañamiento'];
@@ -22,7 +22,9 @@ const formacion = [
 
   <section class="seccion">
     <div class="contenedor grid items-center gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-16">
-      <Image src={consulta} alt="Pamela conversando en el consultorio, sentada a la mesa" widths={[400, 720]} sizes="(min-width: 768px) 40vw, 92vw" class="aspect-square w-full rounded-3xl object-cover md:aspect-[4/5] lg:aspect-square" />
+      <div class="flex items-end justify-center overflow-hidden rounded-3xl bg-hoja px-6 pt-8">
+        <Image src={retrato} alt="Pamela Weissberg sonriendo, con ambo azul" widths={[340, 480, 700, 960]} sizes="(min-width: 768px) 36vw, 82vw" class="w-full max-w-[28rem]" />
+      </div>
       <div>
         <h2 class="titulo-seccion">Ciencia, empatía y compromiso</h2>
         <p class="mt-6 text-xl">Mi enfoque se basa en la ciencia, la empatía y el compromiso personalizado con cada paciente.</p>
@@ -53,9 +55,12 @@ const formacion = [
         <h2 class="titulo-seccion">Mi vocación</h2>
         <p class="mt-6 text-xl">Mi pasión por la nutrición va más allá de la ciencia. Me motiva profundamente ayudar a las personas a mejorar su relación con la comida y a llevar una vida más saludable.</p>
         <p class="mt-4 text-xl">Creo que todos pueden aprender a disfrutar de una alimentación equilibrada, y mi objetivo es guiar a mis pacientes para lograrlo de forma sostenible.</p>
-        <a href="/turnos-online" class="boton boton-verde mt-8">Pedir turno</a>
       </div>
-      <Image src={senala} alt="Pamela con ambo lila, señalando hacia arriba con las dos manos" widths={[400, 700, 1040]} sizes="(min-width: 768px) 42vw, 92vw" class="mx-auto w-full max-w-lg md:mr-0" />
+      <div class="mx-auto w-full max-w-lg text-center md:mr-0 md:pt-16">
+        <p class="font-titulo text-4xl font-bold leading-tight lg:text-5xl">¿Empezamos?</p>
+        <a href="/turnos-online" class="boton boton-verde mt-4">Pedir turno</a>
+      <Image src={senala} alt="Pamela con ambo lila, señalando con las dos manos el botón para pedir turno" widths={[400, 700, 1040]} sizes="(min-width: 768px) 42vw, 92vw" class="mt-3 w-full" />
+      </div>
     </div>
   </section>
 </Layout>

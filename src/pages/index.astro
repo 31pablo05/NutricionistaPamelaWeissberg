@@ -12,6 +12,7 @@ import { enlaceWhatsapp, mensajeGeneral } from '../data/sitio.js';
 import { pasos, mideInbody, preguntas } from '../data/contenido.js';
 import retrato from '../assets/pamela-retrato.webp';
 import sentada from '../assets/pamela-sentada.webp';
+import consulta from '../assets/pamela-consulta.jpg';
 import mesa from '../assets/mesa.webp';
 import posterDigestiva from '../assets/poster-salud-digestiva.jpg';
 
@@ -101,15 +102,15 @@ const faq = {
     </div>
   </section>
 
-  <section id="sobre-mi" class="overflow-hidden bg-crema">
-    <div class="contenedor grid items-end gap-x-16 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
-      <div class="self-center pb-8 pt-16 md:py-24">
+  <section id="sobre-mi" class="seccion bg-crema">
+    <div class="contenedor grid items-center gap-10 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:gap-16">
+      <div>
         <h2 class="titulo-seccion">Hola, soy Pame</h2>
         <p class="mt-6 text-xl">Tengo más de 10 años de experiencia y más de 500 pacientes acompañados. Trabajo con ciencia, empatía y un seguimiento cercano de cada persona.</p>
         <p class="mt-4 text-xl">Creo que todos podemos disfrutar de una alimentación equilibrada, sin restricciones extremas, y mi objetivo es que lo sostengas en el tiempo.</p>
         <a href="/quien-soy" class="boton boton-verde mt-8">Conocé mi historia</a>
       </div>
-      <Image src={sentada} alt="Pamela sentada, con guardapolvo blanco, señalando hacia arriba" widths={[360, 580, 900]} sizes="(min-width: 768px) 42vw, 92vw" class="mx-auto w-full max-w-md md:mr-0 md:mt-12 lg:max-w-[30rem]" />
+      <Image src={consulta} alt="Pamela conversando en el consultorio, sentada a la mesa" widths={[400, 720]} sizes="(min-width: 768px) 42vw, 92vw" class="aspect-square w-full rounded-3xl object-cover md:aspect-[4/5] lg:aspect-square" />
     </div>
   </section>
 
@@ -125,20 +126,24 @@ const faq = {
     </div>
   </section>
 
-  <section id="preguntas" class="seccion bg-hoja">
-    <div class="contenedor grid gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-16">
-      <div class="self-start md:sticky md:top-28">
-        <h2 class="titulo-seccion">Preguntas frecuentes</h2>
-        <p class="mt-5 text-xl">¿Te quedó otra duda? Escribime por WhatsApp.</p>
-        <a href={enlaceWhatsapp(mensajeGeneral)} target="_blank" rel="noopener" class="boton boton-verde mt-5">Preguntame</a>
-      </div>
-      <div>
+  <section id="preguntas" class="overflow-hidden bg-hoja pt-16 md:pt-20 lg:pt-24">
+    <div class="contenedor grid gap-x-16 gap-y-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:grid-rows-[auto_1fr]">
+      <h2 class="titulo-seccion">Preguntas frecuentes</h2>
+      <div class="md:col-start-2 md:row-span-2 md:row-start-1 md:pb-20 lg:pb-24">
         {preguntas.map(({ p, r }, i) => (
           <details class="group border-b-2 border-[#9db98a]" open={i === 0}>
             <summary class="flex min-h-16 list-none items-center justify-between gap-4 py-3 text-xl font-semibold [&::-webkit-details-marker]:hidden">{p}<svg viewBox="0 0 20 20" class="size-5 flex-none transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 7l7 7 7-7"></path></svg></summary>
             <p class="max-w-2xl pb-5">{r}</p>
           </details>
         ))}
+      </div>
+      <!-- Pamela señala el botón: el dedo queda al 56% del ancho de la foto y el botón va centrado ahí. -->
+      <div class="mx-auto w-full max-w-[22rem] self-end pt-4 md:mx-0 lg:max-w-[25rem]">
+        <div class="relative left-[56%] w-max max-w-full -translate-x-1/2 text-center">
+          <p class="text-xl font-semibold">¿Te quedó otra duda?</p>
+          <a href={enlaceWhatsapp(mensajeGeneral)} target="_blank" rel="noopener" class="boton boton-verde mt-3">Preguntame</a>
+        </div>
+        <Image src={sentada} alt="Pamela sentada, con guardapolvo blanco, señalando el botón de WhatsApp" widths={[360, 580, 900]} sizes="(min-width: 1024px) 400px, 352px" class="mt-3 w-full" />
       </div>
     </div>
   </section>
