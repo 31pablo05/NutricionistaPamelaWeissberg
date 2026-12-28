@@ -25,16 +25,26 @@
   }
 }
 
-@utility contenedor { @apply mx-auto w-full max-w-[1200px] px-5 md:px-10 lg:px-14; }
-@utility seccion { @apply py-16 md:py-24; }
+@utility contenedor { @apply mx-auto w-full max-w-[1240px] px-5 md:px-10 lg:px-14; }
+@utility seccion { @apply py-16 md:py-20 lg:py-24; }
 @utility titulo-seccion { @apply text-[clamp(2.1rem,4.2vw,3.4rem)] leading-[1.06]; }
 @utility boton { @apply inline-flex min-h-14 items-center justify-center rounded-full px-7 text-center text-lg font-bold no-underline transition-colors; }
 @utility boton-verde { @apply bg-verde text-white hover:bg-verde-osc; }
 @utility boton-naranja { @apply bg-naranja text-verde hover:bg-pulpa; }
-@utility ficha { @apply min-h-12 rounded-full border-2 px-5 py-2 text-left text-[17px] font-semibold transition-colors; }
+@utility ficha { @apply min-h-12 rounded-full border-2 px-4 py-2 text-center text-[17px] font-semibold leading-tight transition-colors; }
 @utility ficha-on { @apply border-verde bg-verde text-white; }
 @utility ficha-off { @apply border-linea bg-white text-verde hover:border-verde; }
 
 /* La rodaja del inicio gira una sola vez, al cargar. */
 @keyframes girar { from { transform: rotate(-70deg); } }
 .rodaja-gira { animation: girar 1.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+/* Después acompaña el scroll, en los navegadores que lo permiten. */
+@keyframes rodar { to { rotate: 200deg; } }
+@supports (animation-timeline: scroll()) {
+  .rodaja-gira { animation: girar 1.4s cubic-bezier(0.2, 0.8, 0.2, 1), rodar linear both; }
+  .rodaja-rueda { animation: rodar linear both; }
+  /* Van aparte: si se juntan con "animation", el minificador arma una regla que Chrome ignora. */
+  svg.rodaja-gira { animation-timeline: auto, scroll(root); animation-range: normal, 0 160vh; }
+  svg.rodaja-rueda { animation-timeline: scroll(root); animation-range: 0 160vh; }
+}

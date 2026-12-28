@@ -5,7 +5,7 @@ export default function RecetasPorDeporte() {
   const [activa, setActiva] = useState(0);
   return (
     <div>
-      <div className="flex flex-wrap gap-2.5">
+      <div className="grid auto-rows-fr grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3">
         {recetas.map((r, i) => (
           <button key={r.id} type="button" aria-pressed={i === activa} onClick={() => setActiva(i)} className={`ficha ${i === activa ? 'ficha-on' : 'ficha-off'}`}>{r.corto}</button>
         ))}

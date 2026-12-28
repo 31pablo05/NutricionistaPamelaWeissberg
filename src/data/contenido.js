@@ -13,6 +13,11 @@ export const pasos = [
   { titulo: 'Te acompaño', texto: 'Seguimiento constante y ajustes en cada etapa, para que el cambio se sostenga.' },
 ];
 
+export const modos = [
+  { titulo: 'En el consultorio', texto: 'En el centro de Trelew, con medición InBody incluida en la consulta.' },
+  { titulo: 'Online', texto: 'Para Rawson, Puerto Madryn, Gaiman, Comodoro Rivadavia y cualquier lugar de la Argentina.' },
+];
+
 export const partesDelPlato = [
   { titulo: 'Verduras crudas', texto: 'Un cuarto del plato. Hojas, tomate, zanahoria rallada: suman fibra y volumen.' },
   { titulo: 'Verduras cocidas', texto: 'Otro cuarto. Brócoli, zapallo o zanahoria, al horno, al vapor o salteados.' },

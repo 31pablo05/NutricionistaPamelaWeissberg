@@ -2,11 +2,13 @@
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Rodaja from '../components/comunes/Rodaja.astro';
+import ModosDeConsulta from '../components/comunes/ModosDeConsulta.astro';
 import Video from '../components/comunes/Video.astro';
 import Servicios from '../components/islas/Servicios.jsx';
 import Plato from '../components/islas/Plato.jsx';
 import RecetasPorDeporte from '../components/islas/RecetasPorDeporte.jsx';
 import TurnoWhatsapp from '../components/islas/TurnoWhatsapp.jsx';
+import { enlaceWhatsapp, mensajeGeneral } from '../data/sitio.js';
 import { pasos, mideInbody, preguntas } from '../data/contenido.js';
 import retrato from '../assets/pamela-retrato.webp';
 import sentada from '../assets/pamela-sentada.webp';
@@ -24,18 +26,18 @@ const faq = {
   datos={[faq]}
 >
   <section class="overflow-hidden bg-naranja">
-    <div class="contenedor grid items-end gap-x-10 md:grid-cols-[minmax(0,11fr)_minmax(0,10fr)]">
-      <div class="self-center py-12 md:py-20">
+    <div class="contenedor grid items-end gap-x-8 md:grid-cols-2 lg:gap-x-12">
+      <div class="self-center pb-8 pt-12 md:py-16 lg:py-20">
         <h1 class="text-[clamp(2.6rem,4.9vw,4.2rem)] leading-[1.02]">Nutricionista en Trelew, con un plan hecho para vos</h1>
         <p class="mt-6 max-w-lg text-xl">Soy Pamela Weissberg, licenciada en Nutrición. Te acompaño a comer mejor sin restricciones extremas, en el consultorio u online.</p>
-        <div class="mt-8 flex flex-wrap gap-3">
+        <div class="mt-8 grid gap-3 sm:flex sm:flex-wrap md:grid lg:flex">
           <a href="#turnos" class="boton boton-verde">Pedir turno</a>
           <a href="#consulta" class="boton border-2 border-verde hover:bg-pulpa">Cómo es la consulta</a>
         </div>
       </div>
-      <div class="relative h-[25rem] md:h-[37rem]">
-        <div class="absolute left-1/2 top-[5%] w-[25rem] -translate-x-1/2 md:w-[clamp(25rem,43vw,36rem)]"><Rodaja cantidad={10} cascara="#e9720c" class="rodaja-gira w-full" /></div>
-        <Image src={retrato} alt="Pamela Weissberg sonriendo, con ambo azul" width={425} loading="eager" fetchpriority="high" class="absolute bottom-0 left-1/2 h-[82%] w-auto max-w-none -translate-x-1/2" />
+      <div class="relative mx-auto aspect-square w-full max-w-[27rem] md:-mr-6 md:w-[calc(100%+1.5rem)] md:max-w-none lg:mr-0 lg:w-full">
+        <div class="absolute inset-x-0 top-[2%]"><Rodaja cantidad={10} cascara="#e9720c" class="rodaja-gira w-full" /></div>
+        <Image src={retrato} alt="Pamela Weissberg sonriendo, con ambo azul" widths={[340, 480, 700, 960]} sizes="(min-width: 1240px) 480px, (min-width: 768px) 38vw, min(86vw, 372px)" loading="eager" fetchpriority="high" class="absolute bottom-0 left-1/2 h-auto w-[86%] -translate-x-1/2" />
       </div>
     </div>
   </section>
@@ -45,11 +47,12 @@ const faq = {
   <section id="consulta" class="seccion bg-crema">
     <div class="contenedor">
       <h2 class="titulo-seccion">Así es la consulta</h2>
-      <ol class="mt-10 grid gap-10 md:grid-cols-3">
+      <ol class="mt-10 md:grid md:grid-cols-3 md:gap-x-10">
         {pasos.map((p, i) => (
-          <li>
-            <span class="grid size-14 place-items-center rounded-full bg-verde font-titulo text-2xl font-bold text-white" aria-hidden="true">{i + 1}</span>
-            <h3 class="mb-2 mt-4 text-[1.7rem] leading-tight">{p.titulo}</h3>
+          <li class="group relative grid grid-cols-[3.5rem_minmax(0,1fr)] gap-x-5 pb-9 last:pb-0 md:row-span-3 md:grid-cols-1 md:grid-rows-subgrid md:pb-0">
+            <span class="absolute bottom-0 left-[1.69rem] top-14 w-0.5 bg-naranja group-last:hidden md:-right-10 md:bottom-auto md:left-14 md:top-[1.69rem] md:h-0.5 md:w-auto" aria-hidden="true"></span>
+            <span class="relative row-span-2 grid size-14 place-items-center rounded-full bg-verde font-titulo text-2xl font-bold text-white md:row-span-1" aria-hidden="true">{i + 1}</span>
+            <h3 class="mb-2 mt-2 text-[1.7rem] leading-tight md:mt-5 md:text-[1.5rem] lg:text-[1.7rem]">{p.titulo}</h3>
             <p>{p.texto}</p>
           </li>
         ))}
@@ -58,7 +61,7 @@ const faq = {
   </section>
 
   <section id="inbody" class="seccion bg-verde text-white">
-    <div class="contenedor grid items-center gap-12 md:grid-cols-2 md:gap-16">
+    <div class="contenedor grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
       <div>
         <h2 class="titulo-seccion">El número de la balanza no es todo</h2>
         <p class="mt-6">En todas las consultas presenciales hacemos una medición InBody. No es una balanza común: es un analizador de composición corporal que usa bioimpedancia para mostrar de qué está compuesto tu peso.</p>
@@ -67,8 +70,8 @@ const faq = {
       </div>
       <div>
         <h3 class="mb-4 text-3xl">Qué mide</h3>
-        <ul class="grid gap-x-8 sm:grid-cols-2">
-          {mideInbody.map((m) => <li class="flex items-center gap-3 border-t border-[#3d6b57] py-3"><Rodaja cantidad={6} class="w-6 flex-none" />{m}</li>)}
+        <ul class="grid auto-rows-fr gap-x-8 leading-tight sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-2">
+          {mideInbody.map((m) => <li class="flex items-center gap-3 border-t border-[#3d6b57] py-2.5"><Rodaja cantidad={6} class="w-6 flex-none" />{m}</li>)}
         </ul>
       </div>
     </div>
@@ -94,7 +97,7 @@ const faq = {
         <p class="mt-6 max-w-xl text-xl">Gases, distensión abdominal o dolor pueden tener una causa digestiva. En este video te cuento cómo la detección temprana y una dieta personalizada pueden mejorar tu salud y tu bienestar.</p>
         <p class="mt-4 max-w-xl text-xl">Hablo de SIBO, colon irritable y alimentación baja en FODMAPs.</p>
       </div>
-      <Video archivo="salud-digestiva.mp4" poster={posterDigestiva} titulo="Pamela explica las patologías gastrointestinales y la dieta baja en FODMAPs" class="mx-auto max-w-xs" />
+      <Video archivo="salud-digestiva.mp4" poster={posterDigestiva} titulo="Pamela explica las patologías gastrointestinales y la dieta baja en FODMAPs" class="mx-auto max-w-xs md:mr-0" />
     </div>
   </section>
 
@@ -106,24 +109,29 @@ const faq = {
         <p class="mt-4 text-xl">Creo que todos podemos disfrutar de una alimentación equilibrada, sin restricciones extremas, y mi objetivo es que lo sostengas en el tiempo.</p>
         <a href="/quien-soy" class="boton boton-verde mt-8">Conocé mi historia</a>
       </div>
-      <Image src={sentada} alt="Pamela sentada, con guardapolvo blanco, señalando hacia arriba" width={580} class="mx-auto w-full max-w-md" />
+      <Image src={sentada} alt="Pamela sentada, con guardapolvo blanco, señalando hacia arriba" widths={[360, 580, 900]} sizes="(min-width: 768px) 42vw, 92vw" class="mx-auto w-full max-w-md md:mr-0 md:mt-12 lg:max-w-[30rem]" />
     </div>
   </section>
 
   <section id="turnos" class="seccion">
-    <div class="contenedor grid gap-10 md:grid-cols-2 md:gap-20">
+    <div class="contenedor grid gap-8 md:grid-cols-2 md:grid-rows-[auto_1fr] md:gap-x-12 lg:gap-x-20">
       <div>
         <h2 class="titulo-seccion">Pedí tu turno</h2>
         <p class="mt-5 text-xl">Elegí modalidad, día y horario. El mensaje de WhatsApp se escribe solo.</p>
         <p class="mt-4">¿Preferís el email? <a href="/turnos-online#por-email" class="font-semibold underline underline-offset-4">Completá el formulario</a>.</p>
       </div>
-      <TurnoWhatsapp client:visible />
+      <div class="md:col-start-2 md:row-span-2 md:row-start-1"><TurnoWhatsapp client:visible /></div>
+      <div><ModosDeConsulta /></div>
     </div>
   </section>
 
   <section id="preguntas" class="seccion bg-hoja">
     <div class="contenedor grid gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-16">
-      <h2 class="titulo-seccion">Preguntas frecuentes</h2>
+      <div class="self-start md:sticky md:top-28">
+        <h2 class="titulo-seccion">Preguntas frecuentes</h2>
+        <p class="mt-5 text-xl">¿Te quedó otra duda? Escribime por WhatsApp.</p>
+        <a href={enlaceWhatsapp(mensajeGeneral)} target="_blank" rel="noopener" class="boton boton-verde mt-5">Preguntame</a>
+      </div>
       <div>
         {preguntas.map(({ p, r }, i) => (
           <details class="group border-b-2 border-[#9db98a]" open={i === 0}>

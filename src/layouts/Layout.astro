@@ -7,24 +7,27 @@ import Encabezado from '../components/comunes/Encabezado.astro';
 import Pie from '../components/comunes/Pie.astro';
 import BotonWhatsapp from '../components/comunes/BotonWhatsapp.astro';
 import { sitio } from '../data/sitio.js';
+import { servicios } from '../data/contenido.js';
 
-const { titulo, descripcion, datos = [], indexar = true, flotante = true } = Astro.props;
+const { titulo, descripcion, seccion, datos = [], indexar = true, flotante = true } = Astro.props;
 const ruta = Astro.url.pathname.replace(/\.html$/, '').replace(/^\/index$/, '/');
 const canonica = new URL(ruta, Astro.site).href;
 const base = Astro.site.href;
 const imagen = new URL('/compartir.jpg', Astro.site).href;
 
 const negocio = {
-  '@type': ['MedicalBusiness', 'LocalBusiness'],
+  '@type': ['LocalBusiness', 'DietNutrition'],
   '@id': `${base}#consultorio`,
   name: 'Lic. Pamela Weissberg, nutricionista',
   description: 'Consultorio de nutrición en Trelew, Chubut. Planes personalizados, nutrición deportiva y medición InBody. Atención presencial y online.',
   url: base,
   image: imagen,
+  logo: new URL('/logo.png', Astro.site).href,
   telephone: `+${sitio.whatsapp}`,
   email: sitio.email,
   address: { '@type': 'PostalAddress', addressLocality: 'Trelew', addressRegion: 'Chubut', postalCode: '9100', addressCountry: 'AR' },
-  areaServed: ['Trelew', 'Rawson', 'Puerto Madryn', 'Chubut', 'Argentina'],
+  areaServed: ['Trelew', 'Rawson', 'Puerto Madryn', 'Gaiman', 'Chubut', 'Argentina'],
+  makesOffer: servicios.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.titulo, description: s.texto } })),
   founder: { '@id': `${base}#pamela` },
   sameAs: [sitio.instagram, sitio.facebook, sitio.threads],
 };
@@ -40,7 +43,14 @@ const persona = {
   worksFor: { '@id': `${base}#consultorio` },
 };
 const web = { '@type': 'WebSite', '@id': `${base}#web`, url: base, name: sitio.nombre, inLanguage: 'es-AR' };
-const grafo = JSON.stringify({ '@context': 'https://schema.org', '@graph': [negocio, persona, web, ...datos] }).replace(/</g, '\\u003c');
+const migas = seccion ? [{
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: base },
+    { '@type': 'ListItem', position: 2, name: seccion, item: canonica },
+  ],
+}] : [];
+const grafo = JSON.stringify({ '@context': 'https://schema.org', '@graph': [negocio, persona, web, ...migas, ...datos] }).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang="es-AR">
@@ -49,7 +59,7 @@ const grafo = JSON.stringify({ '@context': 'https://schema.org', '@graph': [nego
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
-    {indexar ? <link rel="canonical" href={canonica} /> : <meta name="robots" content="noindex" />}
+    {indexar ? <><link rel="canonical" href={canonica} /><meta name="robots" content="index, follow, max-image-preview:large" /></> : <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href={tituloFuente} as="font" type="font/woff2" crossorigin />

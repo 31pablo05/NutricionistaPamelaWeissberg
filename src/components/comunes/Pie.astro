@@ -1,29 +1,31 @@
 ---
+import { redes } from '../../data/redes.js';
 import { sitio, menu, enlaceWhatsapp, mensajeGeneral } from '../../data/sitio.js';
 const enlace = 'inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2 [overflow-wrap:anywhere]';
-const redes = [['Instagram', sitio.instagram], ['Facebook', sitio.facebook], ['Threads', sitio.threads]];
 ---
 <footer class="bg-verde text-white">
-  <div class="contenedor grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_auto_auto_auto] lg:gap-14">
-    <div>
+  <div class="contenedor grid grid-cols-2 gap-x-6 gap-y-10 py-14 md:grid-cols-[minmax(0,1.5fr)_auto_auto] md:gap-x-12 lg:gap-x-20">
+    <div class="col-span-2 md:col-span-1">
       <p class="font-titulo text-3xl font-bold leading-tight">Lic. Pamela Weissberg</p>
       <p class="mt-3 max-w-xs">Planes personalizados de nutrición para alcanzar tus objetivos de manera saludable y sostenible.</p>
+      <h2 class="mb-3 mt-7 text-xl">Seguime en redes</h2>
+      <ul class="flex gap-3">
+        {redes.map((r) => (
+          <li><a href={r.url} target="_blank" rel="me noopener" aria-label={r.nombre} class="grid size-12 place-items-center rounded-full bg-white text-verde transition-colors hover:bg-naranja"><svg viewBox="0 0 24 24" class="size-6" fill="currentColor" aria-hidden="true"><path d={r.icono}></path></svg></a></li>
+        ))}
+      </ul>
     </div>
-    <nav aria-label="Pie de página">
+    <nav aria-label="Pie de página" class="col-span-2 sm:col-span-1">
       <h2 class="mb-2 text-xl">La web</h2>
-      <ul>{[...menu, { texto: 'Pedir turno', href: '/turnos-online' }].map((m) => <li><a class={enlace} href={m.href}>{m.texto}</a></li>)}</ul>
+      <ul class="grid grid-cols-2 sm:grid-cols-1">{[...menu, { texto: 'Pedir turno', href: '/turnos-online' }].map((m) => <li><a class={enlace} href={m.href}>{m.texto}</a></li>)}</ul>
     </nav>
-    <div>
+    <div class="col-span-2 sm:col-span-1">
       <h2 class="mb-2 text-xl">Contacto</h2>
       <ul>
         <li><a class={enlace} href={enlaceWhatsapp(mensajeGeneral)} target="_blank" rel="noopener">WhatsApp {sitio.telefonoVisible}</a></li>
         <li><a class={enlace} href={`mailto:${sitio.email}`}>{sitio.email}</a></li>
         <li class="flex min-h-11 items-center">Trelew, Chubut, Argentina</li>
       </ul>
-    </div>
-    <div>
-      <h2 class="mb-2 text-xl">Redes</h2>
-      <ul>{redes.map(([n, u]) => <li><a class={enlace} href={u} target="_blank" rel="me noopener">{n}</a></li>)}</ul>
     </div>
   </div>
   <div class="contenedor flex flex-wrap justify-between gap-x-8 gap-y-1 pb-24 text-base md:pb-10">

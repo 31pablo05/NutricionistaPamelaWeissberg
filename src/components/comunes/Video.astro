@@ -3,7 +3,29 @@ import { getImage } from 'astro:assets';
 const { archivo, poster, titulo, class: clase } = Astro.props;
 const portada = await getImage({ src: poster, width: 540, format: 'webp' });
 ---
-<video controls playsinline preload="none" poster={portada.src} width="540" height="960" aria-label={titulo} class:list={['aspect-[9/16] w-full rounded-3xl bg-verde object-cover', clase]}>
-  <source src={`/videos/${archivo}`} type="video/mp4" />
-  Tu navegador no puede reproducir este video.
-</video>
+<div data-video class:list={['relative w-full overflow-hidden rounded-3xl', clase]}>
+  <video controls playsinline preload="none" poster={portada.src} width="540" height="960" aria-label={titulo} class="block aspect-[9/16] w-full object-cover">
+    <source src={`/videos/${archivo}`} type="video/mp4" />
+    Tu navegador no puede reproducir este video.
+  </video>
+  <button type="button" hidden aria-label={`Reproducir: ${titulo}`} class="group absolute inset-0 grid place-items-end justify-start p-4">
+    <span class="grid size-16 place-items-center rounded-full bg-naranja text-verde ring-4 ring-white transition-transform group-hover:scale-110">
+      <svg viewBox="0 0 24 24" class="ml-1 size-7" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"></path></svg>
+    </span>
+  </button>
+</div>
+<script>
+  // Sin JavaScript quedan los controles del navegador.
+  document.querySelectorAll('[data-video]').forEach((caja) => {
+    const video = caja.querySelector('video');
+    const boton = caja.querySelector('button');
+    video.controls = false;
+    boton.hidden = false;
+    boton.addEventListener('click', () => {
+      boton.hidden = true;
+      video.controls = true;
+      video.focus();
+      video.play().catch(() => {});
+    });
+  });
+</script>
